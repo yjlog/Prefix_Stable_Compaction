@@ -1,0 +1,42 @@
+run_name: swe_bench_small
+output_dir: outputs/swe_bench
+workspace:
+  seed_data_dir: data/benchmarks/swe_bench/adapted/SWE-bench__SWE-bench_test
+  collected_runs_dir: data/benchmarks/swe_bench/collected_runs
+  repo_cache_dir: data/benchmarks/swe_bench/repo_cache
+  workspaces_dir: data/benchmarks/swe_bench/workspaces
+solver:
+  method_name: psc_cache
+  instance_limit: 10
+  max_steps: 8
+  max_patch_chars: 24000
+evaluation:
+  enable_local_tests: true
+  enable_official_harness: false
+  official_dataset_name: princeton-nlp/SWE-bench
+  split: test
+  max_workers: 1
+  cache_level: env
+  clean: true
+  timeout_seconds: 1800
+model:
+  provider: openai
+  model_name: gpt-5-mini
+  timeout_seconds: 60
+  generation:
+    max_output_tokens: 500
+    temperature:
+  reasoning:
+    effort: minimal
+  cache:
+    key_prefix: psc-swebench
+    retention: in_memory
+compaction:
+  trigger_history_turns: 6
+  recent_tail_turns: 3
+  free_form_max_lines: 12
+  compacted_block_token_budget: 420
+  compact_state_max_items_per_section: 6
+logging:
+  level: INFO
+  write_prompts: false

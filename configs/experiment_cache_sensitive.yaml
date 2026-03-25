@@ -1,0 +1,31 @@
+experiment_name: experiment_cache_sensitive
+data_dir: data/mock_traces/cache_sensitive
+output_dir: outputs
+methods:
+  - no_compact
+  - free_form_compact
+  - psc_base
+  - psc_cache
+model:
+  provider: openai
+  model_name: gpt-5-mini
+  api_key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+  timeout_seconds: 120
+  generation:
+    max_output_tokens: 220
+    temperature:
+  reasoning:
+    effort: minimal
+  cache:
+    key_prefix: psc-cache-sensitive
+    retention: in_memory
+compaction:
+  trigger_history_turns: 12
+  recent_tail_turns: 4
+  free_form_max_lines: 12
+  compacted_block_token_budget: 420
+  compact_state_max_items_per_section: 6
+logging:
+  level: INFO
+  write_prompts: false

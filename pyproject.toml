@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psc-project"
+version = "0.1.0"
+description = "Research prototype scaffold for Prefix-Stable Compaction"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "datasets>=2.19.0",
+  "openai>=1.0.0",
+  "PyYAML>=6.0",
+  "python-dotenv>=1.0.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

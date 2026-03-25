@@ -1,0 +1,29 @@
+experiment_name: experiment_mock
+data_dir: data/mock_traces
+output_dir: outputs
+methods:
+  - no_compact
+  - free_form_compact
+  - psc_base
+  - psc_cache
+model:
+  provider: mock
+  model_name: mock-psc
+  timeout_seconds: 60
+  generation:
+    max_output_tokens: 400
+    temperature:
+  reasoning:
+    effort:
+  cache:
+    key_prefix: psc-mock
+    retention:
+compaction:
+  trigger_history_turns: 4
+  recent_tail_turns: 2
+  free_form_max_lines: 12
+  compacted_block_token_budget: 320
+  compact_state_max_items_per_section: 6
+logging:
+  level: INFO
+  write_prompts: true

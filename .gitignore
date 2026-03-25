@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+
+# IDE / local tooling
+.idea/
+
+# Generated experiment artifacts
+outputs/
+
+# Generated SWE-bench runtime data
+data/
+data/hf_cache/
+*.arrow
+data/hf_cache/
+*.arrow
